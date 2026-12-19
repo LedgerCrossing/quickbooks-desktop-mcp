@@ -3,7 +3,7 @@
   "name": "com.ledgercrossing/quickbooks-desktop",
   "title": "LedgerCrossing for QuickBooks Desktop",
   "description": "QuickBooks Desktop MCP server: all 240 qbXML operations for Claude, ChatGPT and other AI assistants",
-  "version": "1.17.1",
+  "version": "1.18.4",
   "websiteUrl": "https://ledgercrossing.com/docs/mcp",
   "repository": {
     "url": "https://github.com/LedgerCrossing/quickbooks-desktop-mcp",
@@ -12,9 +12,9 @@
   "packages": [
     {
       "registryType": "mcpb",
-      "identifier": "https://github.com/LedgerCrossing/quickbooks-desktop-mcp/releases/download/v1.17.1/ledgercrossing.mcpb",
-      "version": "1.17.1",
-      "fileSha256": "7a62ac8093fa345124ea0720f965b3e2e0bfdbfef30677475881d416fcb029af",
+      "identifier": "https://github.com/LedgerCrossing/quickbooks-desktop-mcp/releases/download/v1.18.4/ledgercrossing.mcpb",
+      "version": "1.18.4",
+      "fileSha256": "d949271f8010e06f41f2083a4868da2ff3a87b0f3af16ff1e15f64e87a324df8",
       "transport": {
         "type": "stdio"
       }
