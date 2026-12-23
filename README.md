@@ -33,7 +33,7 @@ Pick the path by where the AI runs relative to the QuickBooks computer.
 
 | Client | From | How | Needs |
 |---|---|---|---|
-| claude.ai, ChatGPT, Meta Muse, Grok Bot | anywhere | [LedgerCrossing Remote](https://ledgercrossing.com/docs/connect) ($39/mo) | per-person sign-in (OAuth); Meta Muse needs LedgerCrossing 1.15.1 or later, Grok Bot 1.15.2 or later |
+| claude.ai, ChatGPT, Meta Muse, Grok Bot | anywhere | [LedgerCrossing Remote](https://ledgercrossing.com/docs/connect) ($39/mo) | sign in with an AI login you create in LedgerCrossing (OAuth); Meta Muse needs LedgerCrossing 1.15.1 or later, Grok Bot 1.15.2 or later |
 | Claude Desktop | the QuickBooks computer | [`.mcpb` bundle](#claude-desktop) | nothing to copy |
 | Claude Desktop | another computer in the office | `.mcpb` bundle + address and API key | **Settings > Allowed Connections > Local network** turned on |
 | Claude Code, Cursor, VS Code | any of the above | [HTTP config](#claude-code-cursor-vs-code) | MCP URL + API key (same machine or office); sign-in over Remote |
@@ -70,7 +70,7 @@ claude mcp add --transport http quickbooks http://localhost:8284/mcp --header "X
 
 Cursor and VS Code configs are in [`examples/mcp-configs/`](examples/mcp-configs/). From another
 office computer, replace `localhost` with the machine's name. From anywhere, connect over
-LedgerCrossing Remote with per-person sign-in, the same way as claude.ai (see
+LedgerCrossing Remote, signing in with an AI login, the same way as claude.ai (see
 [/docs/connect](https://ledgercrossing.com/docs/connect)).
 
 Then ask: *"Which customers are 60+ days overdue?"*
@@ -112,7 +112,7 @@ new names.
 
 **Before you connect an agent:** it can write. On the QuickBooks computer and the office network,
 `write_quickbooks` can add, change, delete and void records, with the same power as the HTTP API. Over
-LedgerCrossing Remote, each person starts read-only until the owner allows changes. Open-ended
+LedgerCrossing Remote, every AI login starts read-only until the owner allows changes. Open-ended
 list and transaction queries are refused by default,
 and QuickBooks' Audit Trail records every posted transaction. Connect agents you trust, to company
 files you mean them to touch.
@@ -141,7 +141,7 @@ before sending it.
 ## Reach it from anywhere
 
 - **Internet:** [LedgerCrossing Remote](https://ledgercrossing.com/remote) ($39/mo), a managed
-  HTTPS relay with per-person sign-in, which claude.ai and ChatGPT require (Meta Muse and Grok Bot
+  HTTPS relay with AI logins you create in LedgerCrossing, which claude.ai and ChatGPT require (Meta Muse and Grok Bot
   are verified over it too). Clients that can send an API key header can also use your own tunnel
   ([guide](https://ledgercrossing.com/docs/quickbooks-remote-access-cloudflare-tunnel)).
 - **Office network:** turn on **Settings > Allowed Connections > Local network**; the app requires
