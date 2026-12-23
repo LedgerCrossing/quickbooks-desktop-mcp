@@ -6,7 +6,7 @@ LedgerCrossing gives QuickBooks Desktop (Pro, Premier, Enterprise) an HTTP/qbXML
 server that your apps and AI agents can reach from anywhere: the internet through
 [LedgerCrossing Remote](https://ledgercrossing.com/remote), your office network, or the same machine.
 
-Claude, ChatGPT, Cursor, VS Code and any other MCP client get seven tools covering all 240 qbXML
+Claude, ChatGPT, Gemini, Grok Build (formerly Cursor), VS Code and any other MCP client get seven tools covering all 240 qbXML
 operations, with lookups and changes in separate tools. Your own code gets `POST /api/v1/qbxml`: send qbXML, get qbXML back. No SOAP service
 to host, and no Web Connector polling.
 
@@ -33,10 +33,10 @@ Pick the path by where the AI runs relative to the QuickBooks computer.
 
 | Client | From | How | Needs |
 |---|---|---|---|
-| claude.ai, ChatGPT, Meta Muse, Grok Bot | anywhere | [LedgerCrossing Remote](https://ledgercrossing.com/docs/connect) ($39/mo) | sign in with an AI login you create in LedgerCrossing (OAuth); Meta Muse needs LedgerCrossing 1.15.1 or later, Grok Bot 1.15.2 or later |
+| claude.ai, ChatGPT, Gemini, Grok, Grok Bot, Meta Muse, Gemini CLI | anywhere | [LedgerCrossing Remote](https://ledgercrossing.com/docs/connect) ($39/mo) | sign in with an AI login you create in LedgerCrossing (OAuth); the Gemini app needs LedgerCrossing 1.18.3 or later, Grok Bot 1.15.2 or later, Meta Muse 1.15.1 or later |
 | Claude Desktop | the QuickBooks computer | [`.mcpb` bundle](#claude-desktop) | nothing to copy |
 | Claude Desktop | another computer in the office | `.mcpb` bundle + address and API key | **Settings > Allowed Connections > Local network** turned on |
-| Claude Code, Cursor, VS Code | any of the above | [HTTP config](#claude-code-cursor-vs-code) | MCP URL + API key (same machine or office); sign-in over Remote |
+| Claude Code, Grok Build (formerly Cursor), VS Code | any of the above | [HTTP config](#claude-code-grok-build-formerly-cursor-vs-code) | MCP URL + API key (same machine or office); sign-in over Remote |
 | Codex, Gemini CLI | the QuickBooks computer or the office | [quickstart](https://ledgercrossing.com/docs/mcp#codex-and-gemini-cli) | nothing on the QuickBooks computer (stdio); MCP URL + API key from another computer |
 
 The MCP endpoint is `http://<machine>:8284/mcp` (streamable HTTP). **Settings > Allowed
@@ -62,13 +62,13 @@ from the latest release.
 Prefer a config file? See [`examples/mcp-configs/claude_desktop_config.json`](examples/mcp-configs/claude_desktop_config.json)
 (stdio mode, same machine only).
 
-### Claude Code, Cursor, VS Code
+### Claude Code, Grok Build (formerly Cursor), VS Code
 
 ```
 claude mcp add --transport http quickbooks http://localhost:8284/mcp --header "X-Api-Key: YOUR_KEY"
 ```
 
-Cursor and VS Code configs are in [`examples/mcp-configs/`](examples/mcp-configs/). From another
+Grok Build (formerly Cursor) and VS Code configs are in [`examples/mcp-configs/`](examples/mcp-configs/). From another
 office computer, replace `localhost` with the machine's name. From anywhere, connect over
 LedgerCrossing Remote, signing in with an AI login, the same way as claude.ai (see
 [/docs/connect](https://ledgercrossing.com/docs/connect)).
@@ -85,10 +85,9 @@ gemini extensions install https://github.com/LedgerCrossing/quickbooks-desktop-m
 
 The extension starts LedgerCrossing in MCP mode (stdio), so there's no key to copy. Run Gemini CLI as
 the same Windows user that runs LedgerCrossing, and trust the folder when Gemini asks: in an
-untrusted folder Gemini CLI turns off every MCP server. Gemini asks before each tool call, so headless
-runs (`gemini -p`) can't use the extension; for those, use the stdio `settings.json` config in the
-[quickstart](https://ledgercrossing.com/docs/mcp#gemini-cli), which sets `"trust": true`. From another
-computer in the office, use the HTTP config there instead. A `ledgercrossing` entry in your Gemini
+untrusted folder Gemini CLI turns off every MCP server. Gemini asks before each tool call, so expect to
+approve each call. From another computer in the office, use the HTTP config in the
+[quickstart](https://ledgercrossing.com/docs/mcp#codex-and-gemini-cli) instead. A `ledgercrossing` entry in your Gemini
 `settings.json` takes precedence over the extension's.
 
 ## The seven tools
@@ -141,8 +140,8 @@ before sending it.
 ## Reach it from anywhere
 
 - **Internet:** [LedgerCrossing Remote](https://ledgercrossing.com/remote) ($39/mo), a managed
-  HTTPS relay with AI logins you create in LedgerCrossing, which claude.ai and ChatGPT require (Meta Muse and Grok Bot
-  are verified over it too). Clients that can send an API key header can also use your own tunnel
+  HTTPS relay with AI logins you create in LedgerCrossing, which claude.ai, ChatGPT, Gemini, Grok,
+  Grok Bot and Meta Muse require; Gemini CLI can use it too. Clients that can send an API key header can also use your own tunnel
   ([guide](https://ledgercrossing.com/docs/quickbooks-remote-access-cloudflare-tunnel)).
 - **Office network:** turn on **Settings > Allowed Connections > Local network**; the app requires
   an API key first and manages its own firewall rule.
@@ -153,12 +152,12 @@ before sending it.
 - Windows 10 or 11, or Windows Server 2016–2025, with QuickBooks Desktop Pro, Premier or Enterprise,
   2019 and later. Older versions back to 2014 use the same Intuit connection and should work, though
   we haven't tested them; the 30-day guarantee covers you.
-- QuickBooks running with the company file open (or auto-openable). That is a QuickBooks Desktop
-  constraint.
+- QuickBooks doesn't need to be open: LedgerCrossing starts it and opens the company file when your
+  assistant asks.
 - By default each request names its company file (QuickBooks File page: The caller names the file in
   each request). Ask your agent to use a file by name, or choose Always use this company file on the same page.
-- LedgerCrossing installed and activated on that machine (1.15.1 or later for Meta Muse, 1.15.2 or
-  later for Grok Bot).
+- LedgerCrossing installed and activated on that machine (1.18.3 or later for the Gemini app, 1.15.2 or
+  later for Grok Bot, 1.15.1 or later for Meta Muse).
 
 ## Links
 
