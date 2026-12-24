@@ -1,6 +1,6 @@
 {
   "name": "ledgercrossing",
-  "version": "1.18.8",
+  "version": "1.18.12",
   "description": "QuickBooks Desktop MCP server for Gemini CLI: all 240 qbXML operations, on the QuickBooks computer or your office network. Requires LedgerCrossing for Windows (one-time purchase).",
   "contextFileName": "GEMINI.md",
   "mcpServers": {
