@@ -1,8 +1,8 @@
 # LedgerCrossing: QuickBooks Desktop
 
 The `ledgercrossing` MCP server connects you to QuickBooks Desktop through LedgerCrossing, a Windows
-app on the QuickBooks computer. Requests are Intuit qbXML. QuickBooks must be running with the
-company file open (or auto-openable).
+app on the QuickBooks computer. Requests are Intuit qbXML. QuickBooks doesn't need to be open:
+LedgerCrossing starts it and opens the company file when asked.
 
 ## Tools
 
